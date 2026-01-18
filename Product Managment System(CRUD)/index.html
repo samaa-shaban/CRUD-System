@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/bootstrap.min.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <title>CRUD</title>
+  </head>
+  <body>
+    <h1 class="my-4 text-center ">Product Mangement System</h1>
+    <div class="container bg-dark p-3 rounded ">
+      <div class="form-control position-relative p-3">
+
+        
+        <div class="form-floating">   
+        <input type="text" id="productName" oninput="validateProduct(this)" class="form-control d-block w-100 mb-3" placeholder="product name"/>
+        <label for="productName" class="position-absolute" >Product Name</label>
+        </div> 
+
+
+        <div class="form-floating">
+        <input type="number" id="productPrice" oninput="validateProduct(this)" class="form-control d-block w-100 mb-3 " placeholder="product price" />
+        <label for="productPrice" class="position-absolute " >Product Price</label>
+        </div>
+
+      
+        <div class="form-floating">
+        <input list="category" type="text" id="productCategory" oninput="validateProduct(this)" class="form-control d-block w-100 mb-3" placeholder="product category"/>
+        <label for="productCategory" class="position-absolute" >Product Category</label>
+        <datalist id="category">
+            <option value="laptop"/>
+            <option value="tv"/>
+            <option value="phone"/>
+            <option value="screen"/>
+            <option value="other"/>
+        </datalist>
+        </div>
+
+        <div class="form-floating">
+        <textarea id="productDescriPtion" oninput="validateProduct(this)" class="form-control d-block w-100 mb-3 " placeholder="Product DescriPtion " ></textarea>
+        <label for="productDescriPtion" class="position-absolute bg-transparent " >Product DescriPtion</label>
+        </div>
+
+        <div class="form-floating">
+        <input type="file" id="productImage" class="form-control d-block w-100 mb-3" placeholder="product Image" />
+        <label for="productImage" class="position-absolute " >Product Image</label>
+        </div>
+        <div class="d-flex">  
+        <button id="addBtn" class="btn btn-success p-2 m-auto" onclick="addProduct()">Add Product</button>
+        <button id="updateBtn" class="btn btn-info p-2 m-auto d-none" onclick="updateProduct(currentIndex)">Update Product</button>
+        </div>
+    </div>
+    </div>
+    <div class="container">
+      <input type="search"" id="searchProduct_id" oninput="searchProduct(this.value)" class="form-control mt-5 border-dark" placeholder="Search..">
+    </div>
+
+    <div class="container py-5 ">
+        <div class="row" id="datalist">
+            
+        </div>
+    </div>
+    <script src="./js/home.js"></script>
+  </body>
+</html>
